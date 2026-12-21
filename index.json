@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-21T19:52:56Z",
+  "layers": [
+    {
+      "layer": "vodka",
+      "file": "vodka.json",
+      "repo": "skuza-oss/vodka",
+      "ref": "main",
+      "setting_count": 126
+    },
+    {
+      "layer": "larpmorebetter",
+      "file": "larpmorebetter.json",
+      "repo": "larp-more-better/larp-more-better",
+      "ref": "main",
+      "setting_count": 134
+    },
+    {
+      "layer": "larpcity",
+      "file": "larpcity.json",
+      "repo": "larpcity/larp",
+      "ref": "main",
+      "setting_count": 119
+    }
+  ]
+}

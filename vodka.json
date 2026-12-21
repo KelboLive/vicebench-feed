@@ -1,0 +1,4478 @@
+{
+  "version": 1,
+  "layer": "vodka",
+  "generated_at": "2026-12-21T19:52:56Z",
+  "source": {
+    "repo": "skuza-oss/vodka",
+    "path": "crates/larp-game/src/settings.rs",
+    "ref": "main",
+    "host": null
+  },
+  "settings": {
+    "settings": [
+      {
+        "key": "resolution",
+        "label": "Resolution",
+        "about": "Output size the title renders at: its window, its back buffers and the targets sized from the output (the render size is a part of it).",
+        "page": "picture",
+        "target": "OutputSize",
+        "at_launch": true,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "3840x2400",
+            "value": 251660640.0
+          },
+          {
+            "text": "3840x2160",
+            "value": 251660400.0
+          },
+          {
+            "text": "3440x1440",
+            "value": 225445280.0
+          },
+          {
+            "text": "2560x1600",
+            "value": 167773760.0
+          },
+          {
+            "text": "2560x1440",
+            "value": 167773600.0
+          },
+          {
+            "text": "1920x1200",
+            "value": 125830320.0
+          },
+          {
+            "text": "1920x1080",
+            "value": 125830200.0
+          },
+          {
+            "text": "1680x1050",
+            "value": 110101530.0
+          },
+          {
+            "text": "1664x936",
+            "value": 109052840.0
+          },
+          {
+            "text": "1280x800",
+            "value": 83886880.0
+          },
+          {
+            "text": "1280x720",
+            "value": 83886800.0
+          }
+        ],
+        "when": {
+          "Start": "the title makes its window and back buffers at this size once, at start"
+        },
+        "env": "LARP_RESOLUTION"
+      },
+      {
+        "key": "display_mode",
+        "label": "Window mode",
+        "about": "Borderless: fills the whole monitor with Direct Flip and instant Alt+Tab (default). Windowed: standard movable window with a frame. Alt+Enter toggles while playing.",
+        "page": "picture",
+        "target": "DisplayMode",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "borderless",
+            "value": 1.0
+          },
+          {
+            "text": "windowed",
+            "value": 0.0
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_DISPLAY_MODE"
+      },
+      {
+        "key": "hdr",
+        "label": "HDR10",
+        "about": "HDR10 output (BT.2020 PQ). Requires Windows HDR turned on for your display; falls back cleanly to SDR otherwise.",
+        "page": "picture",
+        "target": "Hdr",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": {
+          "Start": "the title queries HDR capability once at startup"
+        },
+        "env": "LARP_HDR"
+      },
+      {
+        "key": "hdr_peak_brightness",
+        "label": "HDR peak brightness",
+        "about": "Brightest highlights in HDR, in nits. Set it to your display's peak brightness. The game's default is 1000.",
+        "page": "picture",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "400",
+            "value": 400.0
+          },
+          {
+            "text": "500",
+            "value": 500.0
+          },
+          {
+            "text": "600",
+            "value": 600.0
+          },
+          {
+            "text": "700",
+            "value": 700.0
+          },
+          {
+            "text": "800",
+            "value": 800.0
+          },
+          {
+            "text": "900",
+            "value": 900.0
+          },
+          {
+            "text": "1000",
+            "value": 1000.0
+          },
+          {
+            "text": "1100",
+            "value": 1100.0
+          },
+          {
+            "text": "1200",
+            "value": 1200.0
+          },
+          {
+            "text": "1300",
+            "value": 1300.0
+          },
+          {
+            "text": "1400",
+            "value": 1400.0
+          },
+          {
+            "text": "1500",
+            "value": 1500.0
+          },
+          {
+            "text": "1600",
+            "value": 1600.0
+          },
+          {
+            "text": "1700",
+            "value": 1700.0
+          },
+          {
+            "text": "1800",
+            "value": 1800.0
+          },
+          {
+            "text": "1900",
+            "value": 1900.0
+          },
+          {
+            "text": "2000",
+            "value": 2000.0
+          },
+          {
+            "text": "2500",
+            "value": 2500.0
+          },
+          {
+            "text": "3000",
+            "value": 3000.0
+          },
+          {
+            "text": "4000",
+            "value": 4000.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "hdr_black_level",
+        "label": "HDR black level",
+        "about": "How dark the shadows get in HDR. Lower gives deeper blacks. The game's default is 50.",
+        "page": "picture",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0",
+            "value": 0.0
+          },
+          {
+            "text": "5",
+            "value": 5.0
+          },
+          {
+            "text": "10",
+            "value": 10.0
+          },
+          {
+            "text": "15",
+            "value": 15.0
+          },
+          {
+            "text": "20",
+            "value": 20.0
+          },
+          {
+            "text": "25",
+            "value": 25.0
+          },
+          {
+            "text": "30",
+            "value": 30.0
+          },
+          {
+            "text": "35",
+            "value": 35.0
+          },
+          {
+            "text": "40",
+            "value": 40.0
+          },
+          {
+            "text": "45",
+            "value": 45.0
+          },
+          {
+            "text": "50",
+            "value": 50.0
+          },
+          {
+            "text": "55",
+            "value": 55.0
+          },
+          {
+            "text": "60",
+            "value": 60.0
+          },
+          {
+            "text": "65",
+            "value": 65.0
+          },
+          {
+            "text": "70",
+            "value": 70.0
+          },
+          {
+            "text": "75",
+            "value": 75.0
+          },
+          {
+            "text": "80",
+            "value": 80.0
+          },
+          {
+            "text": "85",
+            "value": 85.0
+          },
+          {
+            "text": "90",
+            "value": 90.0
+          },
+          {
+            "text": "95",
+            "value": 95.0
+          },
+          {
+            "text": "100",
+            "value": 100.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "hdr_brightness",
+        "label": "HDR brightness",
+        "about": "Overall brightness of the picture in HDR. Highlights stay under the peak brightness. The game's default is 50.",
+        "page": "picture",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0",
+            "value": 0.0
+          },
+          {
+            "text": "5",
+            "value": 5.0
+          },
+          {
+            "text": "10",
+            "value": 10.0
+          },
+          {
+            "text": "15",
+            "value": 15.0
+          },
+          {
+            "text": "20",
+            "value": 20.0
+          },
+          {
+            "text": "25",
+            "value": 25.0
+          },
+          {
+            "text": "30",
+            "value": 30.0
+          },
+          {
+            "text": "35",
+            "value": 35.0
+          },
+          {
+            "text": "40",
+            "value": 40.0
+          },
+          {
+            "text": "45",
+            "value": 45.0
+          },
+          {
+            "text": "50",
+            "value": 50.0
+          },
+          {
+            "text": "55",
+            "value": 55.0
+          },
+          {
+            "text": "60",
+            "value": 60.0
+          },
+          {
+            "text": "65",
+            "value": 65.0
+          },
+          {
+            "text": "70",
+            "value": 70.0
+          },
+          {
+            "text": "75",
+            "value": 75.0
+          },
+          {
+            "text": "80",
+            "value": 80.0
+          },
+          {
+            "text": "85",
+            "value": 85.0
+          },
+          {
+            "text": "90",
+            "value": 90.0
+          },
+          {
+            "text": "95",
+            "value": 95.0
+          },
+          {
+            "text": "100",
+            "value": 100.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "hdr_paper_white",
+        "label": "HDR HUD brightness",
+        "about": "Brightness of the HUD, the game's menus and the F9 and F10 overlays in HDR, in nits. The default is 150.",
+        "page": "picture",
+        "target": "HdrPaperWhite",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "80",
+            "value": 80.0
+          },
+          {
+            "text": "100",
+            "value": 100.0
+          },
+          {
+            "text": "120",
+            "value": 120.0
+          },
+          {
+            "text": "150",
+            "value": 150.0
+          },
+          {
+            "text": "180",
+            "value": 180.0
+          },
+          {
+            "text": "203",
+            "value": 203.0
+          },
+          {
+            "text": "250",
+            "value": 250.0
+          },
+          {
+            "text": "300",
+            "value": 300.0
+          },
+          {
+            "text": "400",
+            "value": 400.0
+          },
+          {
+            "text": "500",
+            "value": 500.0
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_HDR_PAPER_WHITE"
+      },
+      {
+        "key": "frame_rate",
+        "label": "Frame-rate cap",
+        "about": "Frames a second the title aims for: the frame interval it asks for and the least step of its game clock.",
+        "page": "picture",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "20",
+            "value": 20.0
+          },
+          {
+            "text": "30",
+            "value": 30.0
+          },
+          {
+            "text": "40",
+            "value": 40.0
+          },
+          {
+            "text": "60",
+            "value": 60.0
+          },
+          {
+            "text": "120",
+            "value": 120.0
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_FRAME_RATE"
+      },
+      {
+        "key": "upscaler",
+        "label": "Upscaler",
+        "about": "Game Default (TAAU) uses the game's upscaler. At 1920x1080 it renders at 1280x720. Select DLSS, FSR or XeSS to change the render scale.",
+        "page": "picture",
+        "target": "Upscaler",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "dlss",
+            "value": 1.0
+          },
+          {
+            "text": "fsr",
+            "value": 2.0
+          },
+          {
+            "text": "xess",
+            "value": 3.0
+          }
+        ],
+        "when": "Reset",
+        "env": "LARP_UPSCALER"
+      },
+      {
+        "key": "upscaler_mode",
+        "label": "Upscaler mode",
+        "about": "Series S defaults to Quality (1280x720 at 1920x1080), Series X to Performance. Native DLAA on Series S is experimental up to 2560x1440.",
+        "page": "picture",
+        "target": "UpscalerScale",
+        "at_launch": false,
+        "upscaler_scale": true,
+        "choices": [
+          {
+            "text": "native",
+            "value": 1.0
+          },
+          {
+            "text": "ultra quality",
+            "value": 0.77
+          },
+          {
+            "text": "quality",
+            "value": 0.6666666666666666
+          },
+          {
+            "text": "balanced",
+            "value": 0.58
+          },
+          {
+            "text": "performance",
+            "value": 0.5
+          },
+          {
+            "text": "ultra performance",
+            "value": 0.3333333333333333
+          }
+        ],
+        "when": "Reset",
+        "env": "LARP_UPSCALER_SCALE"
+      },
+      {
+        "key": "upscaler_sharpening",
+        "label": "Upscaler sharpening",
+        "about": "Sharpening strength for the upscaled picture (off to 1.0): RCAS or NIS with DLSS and FSR, CAS with DLSS only.",
+        "page": "picture",
+        "target": "Sharpening",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "0.1",
+            "value": 0.1
+          },
+          {
+            "text": "0.2",
+            "value": 0.2
+          },
+          {
+            "text": "0.3",
+            "value": 0.3
+          },
+          {
+            "text": "0.4",
+            "value": 0.4
+          },
+          {
+            "text": "0.5",
+            "value": 0.5
+          },
+          {
+            "text": "0.6",
+            "value": 0.6
+          },
+          {
+            "text": "0.7",
+            "value": 0.7
+          },
+          {
+            "text": "0.8",
+            "value": 0.8
+          },
+          {
+            "text": "0.9",
+            "value": 0.9
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_SHARPENING"
+      },
+      {
+        "key": "upscaler_sharpener",
+        "label": "Sharpening filter",
+        "about": "RCAS (default) or NIS with DLSS and FSR. CAS requires DLSS. Switches live.",
+        "page": "picture",
+        "target": "Sharpener",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "rcas",
+            "value": 0.0
+          },
+          {
+            "text": "cas",
+            "value": 1.0
+          },
+          {
+            "text": "nis",
+            "value": 2.0
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_SHARPENER"
+      },
+      {
+        "key": "ray_reconstruction",
+        "label": "Ray Reconstruction",
+        "about": "Use DLSS to denoise ray-traced reflections and shadows. Requires nvngx_dlssd.dll. The title's spatial filters are configured at startup.",
+        "page": "picture",
+        "target": "RayReconstruction",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_RR"
+      },
+      {
+        "key": "neural_rendering",
+        "label": "Neural Rendering (DLSS 5)",
+        "about": "Off by default. Native Windows + upscaler. Get Runtimes in System. RTX 50 uses NVIDIA-signed NGX. RTX 20/30/40 uses hash-pinned openNR.",
+        "page": "picture",
+        "target": "NeuralRendering",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "neural_rendering_scale",
+        "label": "Neural Rendering resolution",
+        "about": "Sets the model resolution. Lower settings reduce GPU work and fine detail. The display resolution stays the same.",
+        "page": "picture",
+        "target": "NeuralRenderingScale",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "100%",
+            "value": 1.0
+          },
+          {
+            "text": "75%",
+            "value": 0.75
+          },
+          {
+            "text": "50%",
+            "value": 0.5
+          },
+          {
+            "text": "25%",
+            "value": 0.25
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "frame_generation",
+        "label": "Frame generation",
+        "about": "Pictures generated between the title's frames: one, two or three to each (2x to 4x; FSR is 2x; XeSS is 2x on NVIDIA/AMD and up to 4x on Intel Arc). Needs DLSS, FSR or XeSS upscaling.",
+        "page": "picture",
+        "target": "FrameGeneration",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "2x",
+            "value": 1.0
+          },
+          {
+            "text": "3x",
+            "value": 2.0
+          },
+          {
+            "text": "4x",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_FRAME_GENERATION"
+      },
+      {
+        "key": "frame_generator",
+        "label": "Frame generator",
+        "about": "What generates the pictures between the title's frames: NVIDIA DLSS frame generation (Streamline; RTX 40/50 or MFG-Unlocker), AMD FSR (2x on any card), or Intel XeSS (2x on NVIDIA/AMD, 2x-4x on Intel Arc; libxess_fg.dll + libxell.dll in xess\\ beside vodka.exe; takes effect on restart).",
+        "page": "picture",
+        "target": "FrameGenerator",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "dlss",
+            "value": 1.0
+          },
+          {
+            "text": "fsr",
+            "value": 2.0
+          },
+          {
+            "text": "xess",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_FRAME_GENERATOR"
+      },
+      {
+        "key": "reflex",
+        "label": "NVIDIA Reflex",
+        "about": "The driver starts each frame's game tick as late as the card can take the frame, so what the pad does shows sooner. Boost also holds the card at its highest clock. NVIDIA cards.",
+        "page": "picture",
+        "target": "Reflex",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          },
+          {
+            "text": "boost",
+            "value": 2.0
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_REFLEX"
+      },
+      {
+        "key": "frame_warp",
+        "label": "Reflex 2 Frame Warp",
+        "about": "Experimental. Warps the 3D view to your aim. RTX, nvngx_latewarp.dll and an upscaler. Alone or with DLSS FG, not FSR/XeSS FG. Off by default.",
+        "page": "picture",
+        "target": "FrameWarp",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "frame_warp_reach",
+        "label": "Frame Warp reach",
+        "about": "Degrees Frame Warp may turn a frame (less in 3rd person, vehicles, low FPS). Above 1.9 leaves NGX's cleanest kernel: more edge smear.",
+        "page": "picture",
+        "target": "FrameWarpReach",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "1.0",
+            "value": 1.0
+          },
+          {
+            "text": "1.5",
+            "value": 1.5
+          },
+          {
+            "text": "1.9",
+            "value": 1.9
+          },
+          {
+            "text": "2.5",
+            "value": 2.5
+          },
+          {
+            "text": "3.0",
+            "value": 3.0
+          },
+          {
+            "text": "4.0",
+            "value": 4.0
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_FRAME_WARP_MAX_DEG"
+      },
+      {
+        "key": "texture_detail",
+        "label": "Texture detail",
+        "about": "Streamed textures one or two levels coarser than the title asks for, at every distance: each level down takes about three quarters off the nearest textures' memory on the card. For a card whose memory fills (the VRAM row of the panel, F9).",
+        "page": "picture",
+        "target": "TextureDetail",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "full",
+            "value": 0.0
+          },
+          {
+            "text": "1 level down",
+            "value": 1.0
+          },
+          {
+            "text": "2 levels down",
+            "value": 2.0
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_TEXTURE_DETAIL"
+      },
+      {
+        "key": "depth_of_field",
+        "label": "Depth of field",
+        "about": "Experimental. Off: no depth-of-field blur, everything stays in focus.",
+        "page": "picture",
+        "target": "ScreenEffect",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": {
+          "Start": "the title's shaders are translated with it once, at start"
+        },
+        "env": "LARP_DEPTH_OF_FIELD"
+      },
+      {
+        "key": "first_person",
+        "label": "First-person view",
+        "about": "Switches to the character's view on foot and while driving. F7 also toggles it. Game build 1.0.2.1 only.",
+        "page": "picture",
+        "target": "FirstPerson",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_FIRST_PERSON"
+      },
+      {
+        "key": "first_person_fov",
+        "label": "First-person FOV",
+        "about": "Base horizontal field of view at 16:9. Zoom still works.",
+        "page": "picture",
+        "target": "FirstPersonFov",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "70",
+            "value": 70.0
+          },
+          {
+            "text": "71",
+            "value": 71.0
+          },
+          {
+            "text": "72",
+            "value": 72.0
+          },
+          {
+            "text": "73",
+            "value": 73.0
+          },
+          {
+            "text": "74",
+            "value": 74.0
+          },
+          {
+            "text": "75",
+            "value": 75.0
+          },
+          {
+            "text": "76",
+            "value": 76.0
+          },
+          {
+            "text": "77",
+            "value": 77.0
+          },
+          {
+            "text": "78",
+            "value": 78.0
+          },
+          {
+            "text": "79",
+            "value": 79.0
+          },
+          {
+            "text": "80",
+            "value": 80.0
+          },
+          {
+            "text": "81",
+            "value": 81.0
+          },
+          {
+            "text": "82",
+            "value": 82.0
+          },
+          {
+            "text": "83",
+            "value": 83.0
+          },
+          {
+            "text": "84",
+            "value": 84.0
+          },
+          {
+            "text": "85",
+            "value": 85.0
+          },
+          {
+            "text": "86",
+            "value": 86.0
+          },
+          {
+            "text": "87",
+            "value": 87.0
+          },
+          {
+            "text": "88",
+            "value": 88.0
+          },
+          {
+            "text": "89",
+            "value": 89.0
+          },
+          {
+            "text": "90",
+            "value": 90.0
+          },
+          {
+            "text": "91",
+            "value": 91.0
+          },
+          {
+            "text": "92",
+            "value": 92.0
+          },
+          {
+            "text": "93",
+            "value": 93.0
+          },
+          {
+            "text": "94",
+            "value": 94.0
+          },
+          {
+            "text": "95",
+            "value": 95.0
+          },
+          {
+            "text": "96",
+            "value": 96.0
+          },
+          {
+            "text": "97",
+            "value": 97.0
+          },
+          {
+            "text": "98",
+            "value": 98.0
+          },
+          {
+            "text": "99",
+            "value": 99.0
+          },
+          {
+            "text": "100",
+            "value": 100.0
+          },
+          {
+            "text": "101",
+            "value": 101.0
+          },
+          {
+            "text": "102",
+            "value": 102.0
+          },
+          {
+            "text": "103",
+            "value": 103.0
+          },
+          {
+            "text": "104",
+            "value": 104.0
+          },
+          {
+            "text": "105",
+            "value": 105.0
+          },
+          {
+            "text": "106",
+            "value": 106.0
+          },
+          {
+            "text": "107",
+            "value": 107.0
+          },
+          {
+            "text": "108",
+            "value": 108.0
+          },
+          {
+            "text": "109",
+            "value": 109.0
+          },
+          {
+            "text": "110",
+            "value": 110.0
+          },
+          {
+            "text": "111",
+            "value": 111.0
+          },
+          {
+            "text": "112",
+            "value": 112.0
+          },
+          {
+            "text": "113",
+            "value": 113.0
+          },
+          {
+            "text": "114",
+            "value": 114.0
+          },
+          {
+            "text": "115",
+            "value": 115.0
+          },
+          {
+            "text": "116",
+            "value": 116.0
+          },
+          {
+            "text": "117",
+            "value": 117.0
+          },
+          {
+            "text": "118",
+            "value": 118.0
+          },
+          {
+            "text": "119",
+            "value": 119.0
+          },
+          {
+            "text": "120",
+            "value": 120.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "vignette",
+        "label": "Vignette",
+        "about": "Experimental. Off: the corners of the picture are not darkened (the final pass runs a little slower).",
+        "page": "picture",
+        "target": "ScreenEffect",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": {
+          "Start": "the title's shaders are translated with it once, at start"
+        },
+        "env": "LARP_VIGNETTE"
+      },
+      {
+        "key": "aim_vignette",
+        "label": "Aim and speed vignette",
+        "about": "Experimental, game build 1.0.2.1 only. Off: no dark vignette when aiming or moving fast; the exposure then stays as it is too.",
+        "page": "picture",
+        "target": "ScreenEffect",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": {
+          "Start": "the title's code is patched for it once, before it runs"
+        },
+        "env": "LARP_AIM_VIGNETTE"
+      },
+      {
+        "key": "dark_edges",
+        "label": "Dark screen edges",
+        "about": "Experimental, partial: if square blocks show, turn it back on. Off: the top, bottom and sides are not darkened.",
+        "page": "picture",
+        "target": "ScreenEffect",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": {
+          "Start": "the title's shaders are translated with it once, at start"
+        },
+        "env": "LARP_DARK_EDGES"
+      },
+      {
+        "key": "heat_haze",
+        "label": "Heat haze",
+        "about": "Experimental. Off: skips heat shimmer distortion while keeping sky and atmosphere intact.",
+        "page": "picture",
+        "target": "ScreenEffect",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": {
+          "Start": "the title's shaders are translated with it once, at start"
+        },
+        "env": "LARP_HEAT_HAZE"
+      },
+      {
+        "key": "draw_scale",
+        "label": "Draw distance scale",
+        "about": "Scales object and grass detail distances and raises small-object culling below 100% to cut CPU draw calls live.",
+        "page": "picture",
+        "target": "DrawScale",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "20%",
+            "value": 0.2
+          },
+          {
+            "text": "30%",
+            "value": 0.3
+          },
+          {
+            "text": "40%",
+            "value": 0.4
+          },
+          {
+            "text": "50%",
+            "value": 0.5
+          },
+          {
+            "text": "60%",
+            "value": 0.6
+          },
+          {
+            "text": "70%",
+            "value": 0.7
+          },
+          {
+            "text": "80%",
+            "value": 0.8
+          },
+          {
+            "text": "90%",
+            "value": 0.9
+          },
+          {
+            "text": "100%",
+            "value": 1.0
+          },
+          {
+            "text": "125%",
+            "value": 1.25
+          },
+          {
+            "text": "150%",
+            "value": 1.5
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_DRAW_SCALE"
+      },
+      {
+        "key": "crowd_density",
+        "label": "Crowd density",
+        "about": "Scales ambient pedestrian and scenario spawn density live (0% to 150%) to cut CPU AI and draw load (1.0.2.1).",
+        "page": "picture",
+        "target": "CrowdDensity",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0%",
+            "value": 0.0
+          },
+          {
+            "text": "10%",
+            "value": 0.1
+          },
+          {
+            "text": "25%",
+            "value": 0.25
+          },
+          {
+            "text": "40%",
+            "value": 0.4
+          },
+          {
+            "text": "50%",
+            "value": 0.5
+          },
+          {
+            "text": "65%",
+            "value": 0.65
+          },
+          {
+            "text": "75%",
+            "value": 0.75
+          },
+          {
+            "text": "85%",
+            "value": 0.85
+          },
+          {
+            "text": "100%",
+            "value": 1.0
+          },
+          {
+            "text": "125%",
+            "value": 1.25
+          },
+          {
+            "text": "150%",
+            "value": 1.5
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_CROWD_DENSITY"
+      },
+      {
+        "key": "traffic_density",
+        "label": "Traffic density",
+        "about": "Scales road and parked vehicle spawn density live (0% to 150%) to cut CPU simulation and draw load (1.0.2.1).",
+        "page": "picture",
+        "target": "TrafficDensity",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0%",
+            "value": 0.0
+          },
+          {
+            "text": "10%",
+            "value": 0.1
+          },
+          {
+            "text": "25%",
+            "value": 0.25
+          },
+          {
+            "text": "40%",
+            "value": 0.4
+          },
+          {
+            "text": "50%",
+            "value": 0.5
+          },
+          {
+            "text": "65%",
+            "value": 0.65
+          },
+          {
+            "text": "75%",
+            "value": 0.75
+          },
+          {
+            "text": "85%",
+            "value": 0.85
+          },
+          {
+            "text": "100%",
+            "value": 1.0
+          },
+          {
+            "text": "125%",
+            "value": 1.25
+          },
+          {
+            "text": "150%",
+            "value": 1.5
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_TRAFFIC_DENSITY"
+      },
+      {
+        "key": "scaling_mode",
+        "label": "Render scale (title's)",
+        "about": "The title's own render size as a part of the output size; while DLSS or FSR upscales its size is used instead.",
+        "page": "picture",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "1/1",
+            "value": 0.0
+          },
+          {
+            "text": "1/2",
+            "value": 1.0
+          },
+          {
+            "text": "2/3",
+            "value": 2.0
+          },
+          {
+            "text": "3/4",
+            "value": 3.0
+          },
+          {
+            "text": "4/5",
+            "value": 4.0
+          },
+          {
+            "text": "5/6",
+            "value": 5.0
+          },
+          {
+            "text": "7/8",
+            "value": 6.0
+          },
+          {
+            "text": "9/10",
+            "value": 7.0
+          },
+          {
+            "text": "11/12",
+            "value": 8.0
+          },
+          {
+            "text": "14/15",
+            "value": 9.0
+          },
+          {
+            "text": "29/30",
+            "value": 10.0
+          }
+        ],
+        "when": "Reset",
+        "env": null
+      },
+      {
+        "key": "taa",
+        "label": "Temporal anti-aliasing",
+        "about": "The title's temporal anti-aliasing: 0 turns it off, above 0 on (1 is the title's default).",
+        "page": "picture",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0",
+            "value": 0.0
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          }
+        ],
+        "when": "Reset",
+        "env": null
+      },
+      {
+        "key": "motion_blur",
+        "label": "Motion blur",
+        "about": "The title's motion blur.",
+        "page": "picture",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Reset",
+        "env": null
+      },
+      {
+        "key": "motion_blur_limit",
+        "label": "Motion blur limit",
+        "about": "Longest blur, the limit of the motion blur's length (the title's default is 16).",
+        "page": "picture",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "4",
+            "value": 4.0
+          },
+          {
+            "text": "8",
+            "value": 8.0
+          },
+          {
+            "text": "12",
+            "value": 12.0
+          },
+          {
+            "text": "16",
+            "value": 16.0
+          },
+          {
+            "text": "24",
+            "value": 24.0
+          },
+          {
+            "text": "32",
+            "value": 32.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "motion_blur_scale",
+        "label": "Motion blur scale",
+        "about": "Strength of the motion blur, a factor on its length (the title's default is 1).",
+        "page": "picture",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0.25",
+            "value": 0.25
+          },
+          {
+            "text": "0.5",
+            "value": 0.5
+          },
+          {
+            "text": "0.75",
+            "value": 0.75
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "1.5",
+            "value": 1.5
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "gamma",
+        "label": "Gamma",
+        "about": "The picture's gamma, 2.4 at the title's default of 15 (gamma x 0.0533 + 1.6).",
+        "page": "picture",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0",
+            "value": 0.0
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "3",
+            "value": 3.0
+          },
+          {
+            "text": "4",
+            "value": 4.0
+          },
+          {
+            "text": "5",
+            "value": 5.0
+          },
+          {
+            "text": "6",
+            "value": 6.0
+          },
+          {
+            "text": "7",
+            "value": 7.0
+          },
+          {
+            "text": "8",
+            "value": 8.0
+          },
+          {
+            "text": "9",
+            "value": 9.0
+          },
+          {
+            "text": "10",
+            "value": 10.0
+          },
+          {
+            "text": "11",
+            "value": 11.0
+          },
+          {
+            "text": "12",
+            "value": 12.0
+          },
+          {
+            "text": "13",
+            "value": 13.0
+          },
+          {
+            "text": "14",
+            "value": 14.0
+          },
+          {
+            "text": "15",
+            "value": 15.0
+          },
+          {
+            "text": "16",
+            "value": 16.0
+          },
+          {
+            "text": "17",
+            "value": 17.0
+          },
+          {
+            "text": "18",
+            "value": 18.0
+          },
+          {
+            "text": "19",
+            "value": 19.0
+          },
+          {
+            "text": "20",
+            "value": 20.0
+          },
+          {
+            "text": "21",
+            "value": 21.0
+          },
+          {
+            "text": "22",
+            "value": 22.0
+          },
+          {
+            "text": "23",
+            "value": 23.0
+          },
+          {
+            "text": "24",
+            "value": 24.0
+          },
+          {
+            "text": "25",
+            "value": 25.0
+          },
+          {
+            "text": "26",
+            "value": 26.0
+          },
+          {
+            "text": "27",
+            "value": 27.0
+          },
+          {
+            "text": "28",
+            "value": 28.0
+          },
+          {
+            "text": "29",
+            "value": 29.0
+          },
+          {
+            "text": "30",
+            "value": 30.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "sync_interval",
+        "label": "Sync interval",
+        "about": "Display refreshes a frame; it sets the frame rate only while the frame-rate cap is 0.",
+        "page": "picture",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "3",
+            "value": 3.0
+          },
+          {
+            "text": "4",
+            "value": 4.0
+          }
+        ],
+        "when": "Reset",
+        "env": null
+      },
+      {
+        "key": "rain_fix",
+        "label": "Rain Fix override (F10)",
+        "about": "Default follows the launcher. On or Off overrides it immediately. Missions and cutscenes keep their own rain.",
+        "page": "picture",
+        "target": "RainFix",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "panel_scale",
+        "label": "Performance overlay size",
+        "about": "Resize the F9 performance overlay and its text. Large sizes shrink to fit the screen.",
+        "page": "picture",
+        "target": "PanelScale",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "75%",
+            "value": 0.75
+          },
+          {
+            "text": "100%",
+            "value": 1.0
+          },
+          {
+            "text": "125%",
+            "value": 1.25
+          },
+          {
+            "text": "150%",
+            "value": 1.5
+          },
+          {
+            "text": "200%",
+            "value": 2.0
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_PANEL_SCALE"
+      },
+      {
+        "key": "perf_alerts",
+        "label": "Perf Alerts",
+        "about": "Auto warns only when VRAM, memory or shader compiling hurts FPS (F11 hides it). Always shows what limits FPS at the top. Off: none.",
+        "page": "picture",
+        "target": "PerfAlerts",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "auto",
+            "value": 1.0
+          },
+          {
+            "text": "always",
+            "value": 2.0
+          },
+          {
+            "text": "off",
+            "value": 0.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "left_stick_sensitivity",
+        "label": "Left stick sensitivity",
+        "about": "Controller only. Below 100%, a full push reduces movement and steering.",
+        "page": "picture",
+        "target": "StickSensitivity",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "25%",
+            "value": 0.25
+          },
+          {
+            "text": "50%",
+            "value": 0.5
+          },
+          {
+            "text": "60%",
+            "value": 0.6
+          },
+          {
+            "text": "70%",
+            "value": 0.7
+          },
+          {
+            "text": "80%",
+            "value": 0.8
+          },
+          {
+            "text": "90%",
+            "value": 0.9
+          },
+          {
+            "text": "100%",
+            "value": 1.0
+          },
+          {
+            "text": "110%",
+            "value": 1.1
+          },
+          {
+            "text": "120%",
+            "value": 1.2
+          },
+          {
+            "text": "130%",
+            "value": 1.3
+          },
+          {
+            "text": "140%",
+            "value": 1.4
+          },
+          {
+            "text": "150%",
+            "value": 1.5
+          },
+          {
+            "text": "175%",
+            "value": 1.75
+          },
+          {
+            "text": "200%",
+            "value": 2.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "left_stick_curve",
+        "label": "Left stick curve",
+        "about": "Controller only. Quadratic softens small moves and keeps the full push.",
+        "page": "picture",
+        "target": "StickCurve",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "linear",
+            "value": 0.0
+          },
+          {
+            "text": "quadratic",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "right_stick_sensitivity",
+        "label": "Right stick sensitivity",
+        "about": "Controller only. Below 100%, a full push turns the camera more slowly.",
+        "page": "picture",
+        "target": "StickSensitivity",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "25%",
+            "value": 0.25
+          },
+          {
+            "text": "50%",
+            "value": 0.5
+          },
+          {
+            "text": "60%",
+            "value": 0.6
+          },
+          {
+            "text": "70%",
+            "value": 0.7
+          },
+          {
+            "text": "80%",
+            "value": 0.8
+          },
+          {
+            "text": "90%",
+            "value": 0.9
+          },
+          {
+            "text": "100%",
+            "value": 1.0
+          },
+          {
+            "text": "110%",
+            "value": 1.1
+          },
+          {
+            "text": "120%",
+            "value": 1.2
+          },
+          {
+            "text": "130%",
+            "value": 1.3
+          },
+          {
+            "text": "140%",
+            "value": 1.4
+          },
+          {
+            "text": "150%",
+            "value": 1.5
+          },
+          {
+            "text": "175%",
+            "value": 1.75
+          },
+          {
+            "text": "200%",
+            "value": 2.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "right_stick_curve",
+        "label": "Right stick curve",
+        "about": "Controller only. Quadratic softens small moves and keeps the full push.",
+        "page": "picture",
+        "target": "StickCurve",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "linear",
+            "value": 0.0
+          },
+          {
+            "text": "quadratic",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "desired_fps",
+        "label": "Desired frame rate",
+        "about": "A frame rate the title keeps beside the cap; no reader of it was found.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "30",
+            "value": 30.0
+          },
+          {
+            "text": "40",
+            "value": 40.0
+          },
+          {
+            "text": "60",
+            "value": 60.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "directional_shadow_quality",
+        "label": "Sun shadow quality",
+        "about": "Quality of the sun's shadows.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Reset",
+        "env": null
+      },
+      {
+        "key": "global_illumination_quality",
+        "label": "Global illumination quality",
+        "about": "Quality of the global illumination.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Reset",
+        "env": null
+      },
+      {
+        "key": "graphics_quality_preset",
+        "label": "Graphics quality preset",
+        "about": "The title's graphics preset number; no reader of it was found.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0",
+            "value": 0.0
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "3",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "lighting_quality",
+        "label": "Lighting quality",
+        "about": "Quality of the lighting.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "local_shadow_quality",
+        "label": "Local shadow quality",
+        "about": "Quality of the shadows of local lights.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Reset",
+        "env": null
+      },
+      {
+        "key": "mirror_quality",
+        "label": "Mirror quality",
+        "about": "Quality of mirror reflections.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Reset",
+        "env": null
+      },
+      {
+        "key": "particle_quality",
+        "label": "Particle quality",
+        "about": "Quality of particles.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "reflection_quality",
+        "label": "Reflection quality",
+        "about": "Quality of reflections.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": {
+          "Start": "a crash was reported after changing reflections during play"
+        },
+        "env": null
+      },
+      {
+        "key": "subsurface_scatter_quality",
+        "label": "Subsurface scattering",
+        "about": "Quality of subsurface scattering (skin and the like).",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Reset",
+        "env": null
+      },
+      {
+        "key": "tessellation",
+        "label": "Tessellation",
+        "about": "Tessellation level.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "texture_quality",
+        "label": "Texture quality",
+        "about": "Texture quality; no reader of it was found.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "volumetrics_quality",
+        "label": "Volumetrics quality",
+        "about": "Quality of volumetric effects (fog, light shafts).",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "water_quality",
+        "label": "Water quality",
+        "about": "Quality of water.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "async_compute_enabled",
+        "label": "Asynchronous compute",
+        "about": "Lets the title run work on its asynchronous compute queue.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "alpha_transmission",
+        "label": "Light through thin surfaces",
+        "about": "Quality of light through thin surfaces (leaves, cloth).",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "bvh_quality",
+        "label": "Ray-tracing structure quality",
+        "about": "Quality of the ray-tracing structures.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "damage_models_enabled",
+        "label": "Damage models",
+        "about": "Damage models of vehicles and objects.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "decal_quality",
+        "label": "Decal quality",
+        "about": "Quality of decals.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "decoration_resolution_shift",
+        "label": "Decoration texture shift",
+        "about": "Resolution of decoration textures, as a power-of-two shift down.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0",
+            "value": 0.0
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "3",
+            "value": 3.0
+          }
+        ],
+        "when": "Reset",
+        "env": null
+      },
+      {
+        "key": "deepsurface_quality",
+        "label": "Deep surface quality",
+        "about": "Quality of deep surfaces (snow, mud, sand that deforms).",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Reset",
+        "env": null
+      },
+      {
+        "key": "directional_screen_space_shadow_quality",
+        "label": "Sun screen-space shadows",
+        "about": "Quality of the sun's screen-space shadows.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0",
+            "value": 0.0
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "3",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "fur_display_quality",
+        "label": "Fur display quality",
+        "about": "Quality of fur.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "grass_lod",
+        "label": "Grass detail distance",
+        "about": "Distance scale of grass detail.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0.25",
+            "value": 0.25
+          },
+          {
+            "text": "0.5",
+            "value": 0.5
+          },
+          {
+            "text": "0.75",
+            "value": 0.75
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "1.5",
+            "value": 1.5
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "4",
+            "value": 4.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "hair_gpu_memory_budget",
+        "label": "Hair memory budget",
+        "about": "Memory budget of hair on the card.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "hair_simulation_quality",
+        "label": "Hair simulation quality",
+        "about": "Quality of the hair simulation.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "lod_scale",
+        "label": "Object detail distance",
+        "about": "Distance scale of object detail.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0.25",
+            "value": 0.25
+          },
+          {
+            "text": "0.5",
+            "value": 0.5
+          },
+          {
+            "text": "0.75",
+            "value": 0.75
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "1.5",
+            "value": 1.5
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "4",
+            "value": 4.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "tex_lod_scale_global",
+        "label": "Texture distance, all",
+        "about": "Texture detail distance scale, all textures.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0.25",
+            "value": 0.25
+          },
+          {
+            "text": "0.5",
+            "value": 0.5
+          },
+          {
+            "text": "0.75",
+            "value": 0.75
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "1.5",
+            "value": 1.5
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "4",
+            "value": 4.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "tex_lod_scale_mat_high",
+        "label": "Texture distance, high mat.",
+        "about": "Texture detail distance scale, high-detail materials.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0.0625",
+            "value": 0.0625
+          },
+          {
+            "text": "0.125",
+            "value": 0.125
+          },
+          {
+            "text": "0.1875",
+            "value": 0.1875
+          },
+          {
+            "text": "0.25",
+            "value": 0.25
+          },
+          {
+            "text": "0.375",
+            "value": 0.375
+          },
+          {
+            "text": "0.5",
+            "value": 0.5
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "tex_lod_scale_mat_med",
+        "label": "Texture distance, medium mat.",
+        "about": "Texture detail distance scale, medium-detail materials.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0.125",
+            "value": 0.125
+          },
+          {
+            "text": "0.25",
+            "value": 0.25
+          },
+          {
+            "text": "0.375",
+            "value": 0.375
+          },
+          {
+            "text": "0.5",
+            "value": 0.5
+          },
+          {
+            "text": "0.75",
+            "value": 0.75
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "tex_lod_scale_mat_low",
+        "label": "Texture distance, low mat.",
+        "about": "Texture detail distance scale, low-detail materials.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0.25",
+            "value": 0.25
+          },
+          {
+            "text": "0.5",
+            "value": 0.5
+          },
+          {
+            "text": "0.75",
+            "value": 0.75
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "1.5",
+            "value": 1.5
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "4",
+            "value": 4.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "tex_lod_scale_buildings",
+        "label": "Texture distance, buildings",
+        "about": "Texture detail distance scale, buildings.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0.25",
+            "value": 0.25
+          },
+          {
+            "text": "0.5",
+            "value": 0.5
+          },
+          {
+            "text": "0.75",
+            "value": 0.75
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "1.5",
+            "value": 1.5
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "4",
+            "value": 4.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "tex_lod_scale_objects",
+        "label": "Texture distance, objects",
+        "about": "Texture detail distance scale, objects.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0.25",
+            "value": 0.25
+          },
+          {
+            "text": "0.5",
+            "value": 0.5
+          },
+          {
+            "text": "0.75",
+            "value": 0.75
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "1.5",
+            "value": 1.5
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "4",
+            "value": 4.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "tex_lod_scale_hd",
+        "label": "Texture distance, HD models",
+        "about": "Texture detail distance scale, high-detail models.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0.25",
+            "value": 0.25
+          },
+          {
+            "text": "0.5",
+            "value": 0.5
+          },
+          {
+            "text": "0.75",
+            "value": 0.75
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "1.5",
+            "value": 1.5
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "4",
+            "value": 4.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "tex_lod_scale_orphan_hd",
+        "label": "Texture distance, lone HD",
+        "about": "Texture detail distance scale, high-detail models without a parent.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0.25",
+            "value": 0.25
+          },
+          {
+            "text": "0.5",
+            "value": 0.5
+          },
+          {
+            "text": "0.75",
+            "value": 0.75
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "1.5",
+            "value": 1.5
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "4",
+            "value": 4.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "tex_lod_scale_lod",
+        "label": "Texture distance, distant",
+        "about": "Texture detail distance scale, distant models.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0.5",
+            "value": 0.5
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "1.5",
+            "value": 1.5
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "3",
+            "value": 3.0
+          },
+          {
+            "text": "4",
+            "value": 4.0
+          },
+          {
+            "text": "8",
+            "value": 8.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "tex_lod_scale_slod1",
+        "label": "Texture distance, far 1",
+        "about": "Texture detail distance scale, far models, level 1.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "3",
+            "value": 3.0
+          },
+          {
+            "text": "4",
+            "value": 4.0
+          },
+          {
+            "text": "6",
+            "value": 6.0
+          },
+          {
+            "text": "8",
+            "value": 8.0
+          },
+          {
+            "text": "16",
+            "value": 16.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "tex_lod_scale_slod2",
+        "label": "Texture distance, far 2",
+        "about": "Texture detail distance scale, far models, level 2.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "4",
+            "value": 4.0
+          },
+          {
+            "text": "6",
+            "value": 6.0
+          },
+          {
+            "text": "8",
+            "value": 8.0
+          },
+          {
+            "text": "12",
+            "value": 12.0
+          },
+          {
+            "text": "16",
+            "value": 16.0
+          },
+          {
+            "text": "32",
+            "value": 32.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "tex_lod_scale_slod3",
+        "label": "Texture distance, far 3",
+        "about": "Texture detail distance scale, far models, level 3.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "4",
+            "value": 4.0
+          },
+          {
+            "text": "8",
+            "value": 8.0
+          },
+          {
+            "text": "12",
+            "value": 12.0
+          },
+          {
+            "text": "16",
+            "value": 16.0
+          },
+          {
+            "text": "24",
+            "value": 24.0
+          },
+          {
+            "text": "32",
+            "value": 32.0
+          },
+          {
+            "text": "64",
+            "value": 64.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "tex_lod_scale_slod4",
+        "label": "Texture distance, far 4",
+        "about": "Texture detail distance scale, far models, level 4.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "8",
+            "value": 8.0
+          },
+          {
+            "text": "16",
+            "value": 16.0
+          },
+          {
+            "text": "24",
+            "value": 24.0
+          },
+          {
+            "text": "32",
+            "value": 32.0
+          },
+          {
+            "text": "48",
+            "value": 48.0
+          },
+          {
+            "text": "64",
+            "value": 64.0
+          },
+          {
+            "text": "128",
+            "value": 128.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "small_cull_threshold",
+        "label": "Small object cull size",
+        "about": "Size under which small objects are not drawn.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0",
+            "value": 0.0
+          },
+          {
+            "text": "0.5",
+            "value": 0.5
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "4",
+            "value": 4.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "max_tex_upgrades_per_frame",
+        "label": "Texture upgrades a frame",
+        "about": "Texture detail upgrades the streamer makes a frame at most.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "5",
+            "value": 5.0
+          },
+          {
+            "text": "10",
+            "value": 10.0
+          },
+          {
+            "text": "20",
+            "value": 20.0
+          },
+          {
+            "text": "40",
+            "value": 40.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "texture_streaming_quality",
+        "label": "Texture streaming quality",
+        "about": "Quality of texture streaming.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "lens_flares_screen_res_div_exponent",
+        "label": "Lens flare resolution shift",
+        "about": "Resolution of lens flares, as a power-of-two division of the screen.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0",
+            "value": 0.0
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "3",
+            "value": 3.0
+          },
+          {
+            "text": "4",
+            "value": 4.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "ped_max_texture_quality",
+        "label": "People texture limit",
+        "about": "Highest texture quality of people.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "ped_prop_max_texture_quality",
+        "label": "People props texture limit",
+        "about": "Highest texture quality of people's props.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "pom_quality",
+        "label": "Parallax occlusion quality",
+        "about": "Quality of parallax occlusion mapping.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "rt_directional_shadows",
+        "label": "Ray-traced sun shadows",
+        "about": "Ray-traced shadows of the sun.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "rt_local_shadows",
+        "label": "Ray-traced local shadows",
+        "about": "Ray-traced shadows of local lights.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "rt_lod_light_shadows",
+        "label": "Ray-traced distant lights",
+        "about": "Ray-traced shadows of distant lights.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "rt_dynamic_shadows",
+        "label": "Ray-traced moving shadows",
+        "about": "Ray-traced shadows of moving objects.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "shadow_alpha_shadow_quality",
+        "label": "See-through shadow quality",
+        "about": "Quality of shadows of see-through surfaces.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "shadow_alpha_tinted_shadows",
+        "label": "Tinted see-through shadows",
+        "about": "Tinted shadows of see-through surfaces.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "shadow_grass_shadows",
+        "label": "Grass shadows",
+        "about": "Quality of grass shadows.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "shadow_long_shadows",
+        "label": "Long shadows",
+        "about": "Long shadows.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "shadow_particle_shadows",
+        "label": "Particle shadows",
+        "about": "Shadows of particles.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "shadow_soft_shadows",
+        "label": "Soft shadows",
+        "about": "Soft shadows.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Reset",
+        "env": null
+      },
+      {
+        "key": "sharpen_intensity",
+        "label": "Sharpening strength (adv.)",
+        "about": "A second sharpening strength, of the advanced part; no reader of it was found.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0",
+            "value": 0.0
+          },
+          {
+            "text": "0.25",
+            "value": 0.25
+          },
+          {
+            "text": "0.5",
+            "value": 0.5
+          },
+          {
+            "text": "0.75",
+            "value": 0.75
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "1.25",
+            "value": 1.25
+          },
+          {
+            "text": "1.5",
+            "value": 1.5
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "ssro_sample_count",
+        "label": "Screen-space samples",
+        "about": "Samples of the screen-space reflection and occlusion.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "4",
+            "value": 4.0
+          },
+          {
+            "text": "8",
+            "value": 8.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "transfer_queues_enabled",
+        "label": "Transfer queues",
+        "about": "Lets the title use its transfer queues.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "tree_quality",
+        "label": "Tree quality",
+        "about": "Quality of trees.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "tree_tessellation_enabled",
+        "label": "Tree tessellation",
+        "about": "Tessellation of trees.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "imposter_quality",
+        "label": "Imposter quality",
+        "about": "Quality of imposters (flat stand-ins for distant objects).",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "vehicle_lod_bias",
+        "label": "Vehicle detail bias",
+        "about": "Detail bias of vehicles.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "-1",
+            "value": -1.0
+          },
+          {
+            "text": "-0.5",
+            "value": -0.5
+          },
+          {
+            "text": "0",
+            "value": 0.0
+          },
+          {
+            "text": "0.5",
+            "value": 0.5
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "vehicle_max_texture_quality",
+        "label": "Vehicle texture limit",
+        "about": "Highest texture quality of vehicles.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "vehicle_hd_count",
+        "label": "High-detail vehicles",
+        "about": "Vehicles in high detail at once.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0",
+            "value": 0.0
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "3",
+            "value": 3.0
+          },
+          {
+            "text": "4",
+            "value": 4.0
+          },
+          {
+            "text": "6",
+            "value": 6.0
+          },
+          {
+            "text": "8",
+            "value": 8.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "volumetrics_lighting_quality",
+        "label": "Volumetric lighting quality",
+        "about": "Quality of the lighting of volumetric effects.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Reset",
+        "env": null
+      },
+      {
+        "key": "volumetrics_raymarch_resolution_unclamped",
+        "label": "Volumetric full resolution",
+        "about": "Ray marching of volumetric effects at an unclamped resolution.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Reset",
+        "env": null
+      },
+      {
+        "key": "water_lighting_quality",
+        "label": "Water lighting quality",
+        "about": "Quality of the lighting of water.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Reset",
+        "env": null
+      },
+      {
+        "key": "water_reflection_res_x",
+        "label": "Water reflection width",
+        "about": "Width of the water reflection.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "256",
+            "value": 256.0
+          },
+          {
+            "text": "512",
+            "value": 512.0
+          },
+          {
+            "text": "1024",
+            "value": 1024.0
+          },
+          {
+            "text": "2048",
+            "value": 2048.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "water_reflection_res_y",
+        "label": "Water reflection height",
+        "about": "Height of the water reflection.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "128",
+            "value": 128.0
+          },
+          {
+            "text": "256",
+            "value": 256.0
+          },
+          {
+            "text": "512",
+            "value": 512.0
+          },
+          {
+            "text": "1024",
+            "value": 1024.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "water_reflection_ssr",
+        "label": "Water screen-space reflection",
+        "about": "Screen-space reflections on water.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "water_simulation_quality",
+        "label": "Water simulation quality",
+        "about": "Quality of the water simulation.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Reset",
+        "env": null
+      },
+      {
+        "key": "water_surface_wave_sim_quality",
+        "label": "Water wave simulation",
+        "about": "Quality of the water surface wave simulation.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "water_tessellation_quality",
+        "label": "Water tessellation",
+        "about": "Tessellation of water.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "weapon_max_texture_quality",
+        "label": "Weapon texture limit",
+        "about": "Highest texture quality of weapons.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "world_height_shadow_quality",
+        "label": "Height-map shadow quality",
+        "about": "Quality of the world height-map shadows.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0",
+            "value": 0.0
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          },
+          {
+            "text": "2",
+            "value": 2.0
+          },
+          {
+            "text": "3",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "map_msaa",
+        "label": "Map multisampling",
+        "about": "Multisampling of the map.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "vrs_enabled",
+        "label": "Variable-rate shading",
+        "about": "Variable-rate shading.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "timecycle_quality",
+        "label": "Time-of-day quality",
+        "about": "Quality of the time-of-day effects.",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "low",
+            "value": 0.0
+          },
+          {
+            "text": "medium",
+            "value": 1.0
+          },
+          {
+            "text": "high",
+            "value": 2.0
+          },
+          {
+            "text": "ultra",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "manual_mip_bias",
+        "label": "Texture level bias",
+        "about": "Texture level bias added by hand (below 0 sharper, above 0 blurrier).",
+        "page": "untested",
+        "target": "Field",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "-2",
+            "value": -2.0
+          },
+          {
+            "text": "-1",
+            "value": -1.0
+          },
+          {
+            "text": "-0.5",
+            "value": -0.5
+          },
+          {
+            "text": "0",
+            "value": 0.0
+          },
+          {
+            "text": "0.5",
+            "value": 0.5
+          },
+          {
+            "text": "1",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      }
+    ],
+    "renamed_keys": []
+  }
+}
