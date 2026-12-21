@@ -1,7 +1,7 @@
 {
   "version": 1,
   "layer": "vodka",
-  "generated_at": "2026-12-21T19:52:56Z",
+  "generated_at": "2026-12-21T20:08:28Z",
   "source": {
     "repo": "skuza-oss/vodka",
     "path": "crates/larp-game/src/settings.rs",
