@@ -1,12 +1,12 @@
 {
   "version": 1,
   "layer": "vodka",
-  "generated_at": "2026-12-22T05:08:05Z",
+  "generated_at": "2026-12-24T04:30:48Z",
   "source": {
-    "repo": "skuza-oss/vodka",
+    "repo": "skuza/vodka",
     "path": "crates/larp-game/src/settings.rs",
     "ref": "main",
-    "host": null
+    "host": "git.gtahub.st"
   },
   "settings": {
     "settings": [
@@ -20,6 +20,14 @@
         "upscaler_scale": false,
         "choices": [
           {
+            "text": "5120x2160",
+            "value": 335546480.0
+          },
+          {
+            "text": "5120x1440",
+            "value": 335545760.0
+          },
+          {
             "text": "3840x2400",
             "value": 251660640.0
           },
@@ -28,8 +36,24 @@
             "value": 251660400.0
           },
           {
+            "text": "3840x1600",
+            "value": 251659840.0
+          },
+          {
+            "text": "3840x1080",
+            "value": 251659320.0
+          },
+          {
             "text": "3440x1440",
             "value": 225445280.0
+          },
+          {
+            "text": "2880x1920",
+            "value": 188745600.0
+          },
+          {
+            "text": "2880x1800",
+            "value": 188745480.0
           },
           {
             "text": "2560x1600",
@@ -38,6 +62,14 @@
           {
             "text": "2560x1440",
             "value": 167773600.0
+          },
+          {
+            "text": "2560x1080",
+            "value": 167773240.0
+          },
+          {
+            "text": "2160x1440",
+            "value": 141559200.0
           },
           {
             "text": "1920x1200",
@@ -54,6 +86,26 @@
           {
             "text": "1664x936",
             "value": 109052840.0
+          },
+          {
+            "text": "1600x1200",
+            "value": 104858800.0
+          },
+          {
+            "text": "1600x900",
+            "value": 104858500.0
+          },
+          {
+            "text": "1440x1080",
+            "value": 94372920.0
+          },
+          {
+            "text": "1440x900",
+            "value": 94372740.0
+          },
+          {
+            "text": "1280x960",
+            "value": 83887040.0
           },
           {
             "text": "1280x800",
@@ -403,7 +455,7 @@
       {
         "key": "hdr_paper_white",
         "label": "HDR HUD brightness",
-        "about": "Brightness of the HUD, the game's menus and the F9 and F10 overlays in HDR, in nits. The default is 150.",
+        "about": "Brightness of the HUD, the game's menus and the performance and settings overlays in HDR, in nits. The default is 150.",
         "page": "picture",
         "target": "HdrPaperWhite",
         "at_launch": false,
@@ -485,6 +537,27 @@
         ],
         "when": "Now",
         "env": "LARP_FRAME_RATE"
+      },
+      {
+        "key": "frame_pacing",
+        "label": "Smooth frame pacing",
+        "about": "Keeps frames evenly spaced when the game runs below the frame rate limit. May add a little input delay.",
+        "page": "picture",
+        "target": "FramePacing",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_FRAME_PACING"
       },
       {
         "key": "upscaler",
@@ -656,6 +729,29 @@
         "env": "LARP_RR"
       },
       {
+        "key": "raw_reflections",
+        "label": "Raw reflections",
+        "about": "Sharper, fuller reflections: the title hands them on unfiltered and Ray Reconstruction cleans them. Costs GPU time. Needs DLSS with ray_reconstruction on at the start; both stay on while they run.",
+        "page": "picture",
+        "target": "RawReflections",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": {
+          "Start": "the title is patched for it at the start"
+        },
+        "env": "LARP_RR_RAW"
+      },
+      {
         "key": "neural_rendering",
         "label": "Neural Rendering (DLSS 5)",
         "about": "Off by default. Native Windows + upscaler. Get Runtimes in System. RTX 50 uses NVIDIA-signed NGX. RTX 20/30/40 uses hash-pinned openNR.",
@@ -700,6 +796,238 @@
           {
             "text": "25%",
             "value": 0.25
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "neural_rendering_passes",
+        "label": "Neural Rendering passes",
+        "about": "Extra passes cost GPU time and VRAM. Cards with 8 GB or low available memory run at 1x even when you choose 2x or 3x.",
+        "page": "picture",
+        "target": "NeuralRenderingPasses",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "1x",
+            "value": 1.0
+          },
+          {
+            "text": "2x",
+            "value": 2.0
+          },
+          {
+            "text": "3x",
+            "value": 3.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "neural_rendering_style",
+        "label": "Neural Rendering style",
+        "about": "Natural keeps the game's exposure and colours. Standard and cinematic add stronger contrast and shadow darkening.",
+        "page": "picture",
+        "target": "NeuralRenderingStyle",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "natural",
+            "value": 1.0
+          },
+          {
+            "text": "standard",
+            "value": 0.0
+          },
+          {
+            "text": "cinematic",
+            "value": 2.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "neural_rendering_strength",
+        "label": "Neural Rendering strength",
+        "about": "Blends the neural picture with the game's own picture in linear light. Lower values keep more of the original lighting.",
+        "page": "picture",
+        "target": "NeuralRenderingStrength",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "100%",
+            "value": 1.0
+          },
+          {
+            "text": "80%",
+            "value": 0.8
+          },
+          {
+            "text": "60%",
+            "value": 0.6
+          },
+          {
+            "text": "40%",
+            "value": 0.4
+          },
+          {
+            "text": "20%",
+            "value": 0.2
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "neural_rendering_detail",
+        "label": "Neural Rendering detail",
+        "about": "Fine surface detail and micro-contrast added by DLSS 5. Lower values reduce sharpening without lowering resolution.",
+        "page": "picture",
+        "target": "NeuralRenderingDetail",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "100%",
+            "value": 1.0
+          },
+          {
+            "text": "75%",
+            "value": 0.75
+          },
+          {
+            "text": "50%",
+            "value": 0.5
+          },
+          {
+            "text": "25%",
+            "value": 0.25
+          },
+          {
+            "text": "0%",
+            "value": 0.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "neural_rendering_local_tone",
+        "label": "Neural Rendering local tone",
+        "about": "Local contrast and tone mapping strength applied by DLSS 5 (default 0%). Updates live without recreating the model.",
+        "page": "picture",
+        "target": "NeuralRenderingLocalTone",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0%",
+            "value": 0.0
+          },
+          {
+            "text": "25%",
+            "value": 0.25
+          },
+          {
+            "text": "50%",
+            "value": 0.5
+          },
+          {
+            "text": "75%",
+            "value": 0.75
+          },
+          {
+            "text": "100%",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "neural_rendering_skin_detail",
+        "label": "Neural Rendering skin detail",
+        "about": "Detail strength on character skin: Auto follows the model default, or set 0% to 100% live without recreating the model.",
+        "page": "picture",
+        "target": "NeuralRenderingSkinDetail",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "auto",
+            "value": -1.0
+          },
+          {
+            "text": "0%",
+            "value": 0.0
+          },
+          {
+            "text": "25%",
+            "value": 0.25
+          },
+          {
+            "text": "50%",
+            "value": 0.5
+          },
+          {
+            "text": "75%",
+            "value": 0.75
+          },
+          {
+            "text": "100%",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "neural_rendering_auto_mask",
+        "label": "Neural Rendering auto mask",
+        "about": "Lets DLSS 5 automatically mask characters and foreground elements (default on). Updates live.",
+        "page": "picture",
+        "target": "NeuralRenderingAutoMask",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "neural_rendering_preset",
+        "label": "Neural Rendering preset",
+        "about": "Model variant: Auto lets the driver choose, A is the main model, and B is the lighter, faster model.",
+        "page": "picture",
+        "target": "NeuralRenderingPreset",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "auto",
+            "value": 0.0
+          },
+          {
+            "text": "A",
+            "value": 1.0
+          },
+          {
+            "text": "B",
+            "value": 2.0
           }
         ],
         "when": "Now",
@@ -845,7 +1173,7 @@
       {
         "key": "texture_detail",
         "label": "Texture detail",
-        "about": "Streamed textures one or two levels coarser than the title asks for, at every distance: each level down takes about three quarters off the nearest textures' memory on the card. For a card whose memory fills (the VRAM row of the panel, F9).",
+        "about": "Streamed textures one or two levels coarser than the title asks for, at every distance: each level down takes about three quarters off the nearest textures' memory on the card. For a card whose memory fills (the VRAM row of the performance overlay).",
         "page": "picture",
         "target": "TextureDetail",
         "at_launch": false,
@@ -866,6 +1194,79 @@
         ],
         "when": "Now",
         "env": "LARP_TEXTURE_DETAIL"
+      },
+      {
+        "key": "texture_sharpness",
+        "label": "Texture sharpness",
+        "about": "Sharp keeps fine texture detail when upscaling, as the title asks. Soft is one level softer, for grating or fabric that shimmers. Off looks blurry.",
+        "page": "picture",
+        "target": "TextureSharpness",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "sharp",
+            "value": 0.0
+          },
+          {
+            "text": "soft",
+            "value": 1.0
+          },
+          {
+            "text": "off",
+            "value": 2.0
+          }
+        ],
+        "when": {
+          "Start": "the title's samplers are made with it once, at start"
+        },
+        "env": "LARP_SECONDARY_MIP_BIAS"
+      },
+      {
+        "key": "anisotropic_filtering",
+        "label": "16x anisotropic filtering",
+        "about": "Keeps roads, floors and walls sharp when seen at a low angle. Off uses the title's own, lower levels. A change prepares some pipelines again.",
+        "page": "picture",
+        "target": "AnisotropicFiltering",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": {
+          "Start": "the title's samplers and pipelines are made with it"
+        },
+        "env": "LARP_ANISO_16"
+      },
+      {
+        "key": "full_reflections",
+        "label": "Full-detail reflections",
+        "about": "Traces ray-traced reflections at full detail at every quality level, as the title's Ultra does. Costs GPU time.",
+        "page": "picture",
+        "target": "FullReflections",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": {
+          "Start": "the title's quality table is changed at the start"
+        },
+        "env": "LARP_FULL_REFLECTIONS"
       },
       {
         "key": "depth_of_field",
@@ -893,7 +1294,7 @@
       {
         "key": "first_person",
         "label": "First-person view",
-        "about": "Switches to the character's view on foot and while driving. F7 also toggles it. Game build 1.0.2.1 only.",
+        "about": "Switches to the character's view on foot and while driving. Game build 1.0.2.1 only.",
         "page": "picture",
         "target": "FirstPerson",
         "at_launch": false,
@@ -1127,6 +1528,39 @@
         ],
         "when": "Now",
         "env": null
+      },
+      {
+        "key": "color_filter",
+        "label": "Colour filter",
+        "about": "Reduces the yellow cast in the picture. 0% leaves it unchanged; 100% gives the strongest correction.",
+        "page": "picture",
+        "target": "ColorFilter",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "0%",
+            "value": 0.0
+          },
+          {
+            "text": "25%",
+            "value": 25.0
+          },
+          {
+            "text": "50%",
+            "value": 50.0
+          },
+          {
+            "text": "75%",
+            "value": 75.0
+          },
+          {
+            "text": "100%",
+            "value": 100.0
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_COLOR_FILTER"
       },
       {
         "key": "vignette",
@@ -1756,9 +2190,88 @@
         "env": null
       },
       {
+        "key": "menu_key",
+        "label": "Settings menu key",
+        "about": "Open or close settings. Reset to restore F10.",
+        "page": "picture",
+        "target": "PanelKey",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "f1",
+            "value": 112.0
+          },
+          {
+            "text": "f2",
+            "value": 113.0
+          },
+          {
+            "text": "f3",
+            "value": 114.0
+          },
+          {
+            "text": "f4",
+            "value": 115.0
+          },
+          {
+            "text": "f10",
+            "value": 121.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "first_person_key",
+        "label": "First-person key",
+        "about": "Choose Off to free F7 for another action.",
+        "page": "picture",
+        "target": "PanelKey",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "f7",
+            "value": 118.0
+          },
+          {
+            "text": "off",
+            "value": 0.0
+          }
+        ],
+        "when": "Now",
+        "env": null
+      },
+      {
+        "key": "perf_overlay",
+        "label": "Performance overlay",
+        "about": "Show a compact frame rate display or detailed performance statistics.",
+        "page": "picture",
+        "target": "PerfOverlay",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "simple",
+            "value": 1.0
+          },
+          {
+            "text": "full",
+            "value": 2.0
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_PERF_OVERLAY"
+      },
+      {
         "key": "panel_scale",
         "label": "Performance overlay size",
-        "about": "Resize the F9 performance overlay and its text. Large sizes shrink to fit the screen.",
+        "about": "Resize the performance overlay and its text. Large sizes shrink to fit the screen.",
         "page": "picture",
         "target": "PanelScale",
         "at_launch": false,
@@ -1787,6 +2300,99 @@
         ],
         "when": "Now",
         "env": "LARP_PANEL_SCALE"
+      },
+      {
+        "key": "panel_key",
+        "label": "Performance overlay key",
+        "about": "Cycle the performance overlay between Off, Simple and Full. Choose Off to disable the shortcut.",
+        "page": "picture",
+        "target": "PanelKey",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "f1",
+            "value": 112.0
+          },
+          {
+            "text": "f2",
+            "value": 113.0
+          },
+          {
+            "text": "f3",
+            "value": 114.0
+          },
+          {
+            "text": "f4",
+            "value": 115.0
+          },
+          {
+            "text": "f5",
+            "value": 116.0
+          },
+          {
+            "text": "f6",
+            "value": 117.0
+          },
+          {
+            "text": "f7",
+            "value": 118.0
+          },
+          {
+            "text": "f8",
+            "value": 119.0
+          },
+          {
+            "text": "f9",
+            "value": 120.0
+          },
+          {
+            "text": "f11",
+            "value": 122.0
+          },
+          {
+            "text": "f12",
+            "value": 123.0
+          },
+          {
+            "text": "insert",
+            "value": 45.0
+          },
+          {
+            "text": "home",
+            "value": 36.0
+          },
+          {
+            "text": "end",
+            "value": 35.0
+          },
+          {
+            "text": "pageup",
+            "value": 33.0
+          },
+          {
+            "text": "pagedown",
+            "value": 34.0
+          },
+          {
+            "text": "pause",
+            "value": 19.0
+          },
+          {
+            "text": "scrolllock",
+            "value": 145.0
+          },
+          {
+            "text": "printscreen",
+            "value": 44.0
+          },
+          {
+            "text": "off",
+            "value": 0.0
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_PANEL_KEY"
       },
       {
         "key": "perf_alerts",
@@ -3589,7 +4195,9 @@
             "value": 3.0
           }
         ],
-        "when": "Now",
+        "when": {
+          "Start": "the title makes the scene they are traced in once, at start"
+        },
         "env": null
       },
       {
