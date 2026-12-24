@@ -1,7 +1,7 @@
 {
   "version": 1,
   "layer": "larpcity",
-  "generated_at": "2026-12-24T04:30:48Z",
+  "generated_at": "2026-12-24T13:08:21Z",
   "source": {
     "repo": "larpcity/larp",
     "path": "crates/larp-game/src/settings.rs",

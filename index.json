@@ -1,14 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-12-24T04:30:48Z",
+  "generated_at": "2026-12-24T13:08:21Z",
   "layers": [
-    {
-      "layer": "vodka",
-      "file": "vodka.json",
-      "repo": "skuza/vodka",
-      "ref": "main",
-      "setting_count": 144
-    },
     {
       "layer": "larpmorebetter",
       "file": "larpmorebetter.json",
