@@ -1,7 +1,7 @@
 {
   "version": 1,
   "layer": "larpcity",
-  "generated_at": "2026-12-25T04:10:48Z",
+  "generated_at": "2026-12-25T12:57:12Z",
   "source": {
     "repo": "larpcity/larp",
     "path": "crates/larp-game/src/settings.rs",
@@ -12,8 +12,8 @@
     "settings": [
       {
         "key": "language",
-        "label": "Language",
-        "about": "Display language for the menu, performance overlay and advisor. Takes effect immediately.",
+        "label": "Menu language",
+        "about": "Language of this menu, the performance overlay and the advisor, not of the game itself. Takes effect immediately.",
         "page": "picture",
         "target": "Language",
         "at_launch": false,
@@ -826,6 +826,29 @@
         "env": null
       },
       {
+        "key": "small_card",
+        "label": "Small graphics card profile",
+        "about": "For cards with 6 GB of memory or less, one switch: Series S, 1280x720 with the upscaler on performance, textures 2 levels down, 80% draw distance, half the cars, no frame generation or Ray Reconstruction, and memory budgets sized to the card. Your own settings are kept and come back when it is off.",
+        "page": "picture",
+        "target": "SmallCard",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": {
+          "Start": "the console and the output size are set before the title starts"
+        },
+        "env": "LARP_SMALL_CARD"
+      },
+      {
         "key": "nvapi_cvv",
         "label": "NVAPI CPU-Visible VRAM (CVV)",
         "about": "Opt-in NVIDIA NVAPI CPU-visible VRAM for NVIDIA GPUs with Resizable BAR / expanded BAR1 (> 256 MiB) when D3D12 GPU_UPLOAD is unavailable (e.g. RTX 20 Turing or Windows 10 / pre-24H2 RTX 30/40/50). Off by default; takes effect on next start.",
@@ -1194,6 +1217,29 @@
         "env": "LARP_WEATHER_FIX"
       },
       {
+        "key": "weather_rain_sky",
+        "label": "Rain sky",
+        "about": "Experimental: the season's rain types (drizzle, shower, rain, thunder) draw a sky with rain clouds, so rain falls where before only the sky clouded over and the ground got wet. Memory only; nothing is saved. Game build 1.0.2.1 only.",
+        "page": "picture",
+        "target": "WeatherRainSky",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "off",
+            "value": 0.0
+          },
+          {
+            "text": "on",
+            "value": 1.0
+          }
+        ],
+        "when": {
+          "Start": "the hook is placed once, before the title starts"
+        },
+        "env": "LARP_WEATHER_RAIN_SKY"
+      },
+      {
         "key": "scaling_mode",
         "label": "Render scale (title's)",
         "about": "The title's own upscaler's render size (upscaler off) as a part of the output size, 1/1 the whole output. Console default renders at 2/3: on Series S the upscaler takes it to the full output, on Series X it upscales only to 2/3 and the rest is stretched, so picking 2/3 is sharper there. While DLSS or FSR upscales its size is used instead.",
@@ -1509,8 +1555,8 @@
       },
       {
         "key": "sync_interval",
-        "label": "Sync interval",
-        "about": "Display refreshes a frame; it sets the frame rate only while the frame-rate cap is 0.",
+        "label": "VSync interval",
+        "about": "How many display refreshes each frame of the game lasts: 1 is every refresh, 2 every second one. It sets the frame rate only while the frame-rate cap is 0, and it does not stop tearing.",
         "page": "picture",
         "target": "Field",
         "at_launch": false,

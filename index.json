@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-25T04:10:48Z",
+  "generated_at": "2026-12-25T12:57:12Z",
   "layers": [
     {
       "layer": "larpmorebetter",
@@ -14,7 +14,7 @@
       "file": "larpcity.json",
       "repo": "larpcity/larp",
       "ref": "main",
-      "setting_count": 121
+      "setting_count": 123
     }
   ]
 }
