@@ -1,7 +1,7 @@
 {
   "version": 1,
   "layer": "vodka",
-  "generated_at": "2026-12-28T00:59:37Z",
+  "generated_at": "2026-12-28T01:12:36Z",
   "source": {
     "repo": "mr.undead/vodka-continued",
     "path": "crates/larp-game/src/settings.rs",
