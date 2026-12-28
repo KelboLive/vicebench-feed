@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-27T21:48:18Z",
+  "generated_at": "2026-12-28T00:59:37Z",
   "layers": [
     {
       "layer": "vodka",
@@ -8,6 +8,20 @@
       "repo": "mr.undead/vodka-continued",
       "ref": "main",
       "setting_count": 147
+    },
+    {
+      "layer": "larpmorebetter",
+      "file": "larpmorebetter.json",
+      "repo": "larp-more-better/larp-more-better",
+      "ref": "main",
+      "setting_count": 135
+    },
+    {
+      "layer": "larpcity",
+      "file": "larpcity.json",
+      "repo": "larpcity/larp",
+      "ref": "main",
+      "setting_count": 118
     }
   ]
 }

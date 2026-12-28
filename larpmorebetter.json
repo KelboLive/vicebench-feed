@@ -1,7 +1,7 @@
 {
   "version": 1,
   "layer": "larpmorebetter",
-  "generated_at": "2026-12-26T04:08:31Z",
+  "generated_at": "2026-12-28T00:59:37Z",
   "source": {
     "repo": "larp-more-better/larp-more-better",
     "path": "crates/larp-game/src/settings.rs",
@@ -515,7 +515,7 @@
       {
         "key": "frame_generator",
         "label": "Frame generator",
-        "about": "What generates the pictures between the title's frames: NVIDIA DLSS frame generation, AMD FSR's, Intel XeSS FG, MVFG, the layer's own (any card, up to 6x), DittoSR's (its ini's frame_gen=1), or Skodar (retired alias for NVIDIA Streamline DLSS-G). Each works with each upscaler.",
+        "about": "What generates the pictures between the title's frames: NVIDIA DLSS frame generation, AMD FSR's, Intel XeSS FG, MVFG, the layer's own (any card, up to 6x) or DittoSR's (its ini's frame_gen=1). Each works with each upscaler.",
         "page": "picture",
         "target": "FrameGenerator",
         "at_launch": false,
@@ -536,10 +536,6 @@
           {
             "text": "ditto",
             "value": 4.0
-          },
-          {
-            "text": "skodar",
-            "value": 5.0
           },
           {
             "text": "xess",
@@ -1420,8 +1416,8 @@
       },
       {
         "key": "hdr_game_nits",
-        "label": "HDR scene paper white",
-        "about": "How bright the scene's white is in HDR, in nits (203 the reference; 150 to 300 to taste). The HUD's own brightness is the launcher's.",
+        "label": "HDR paper white",
+        "about": "How bright the scene's and the HUD's white is in HDR, in nits (203 the reference; 150 to 300 to taste).",
         "page": "picture",
         "target": "HdrTonemap",
         "at_launch": false,
@@ -20480,6 +20476,55 @@
         "env": null
       },
       {
+        "key": "sun_shadow_sharpness",
+        "label": "Sun shadow sharpness",
+        "about": "How crisp the edges of the sun's shadows are, in percent. 100 is the game's own, where shadows of tall things such as palms blur the most; higher narrows that blur. Set Sun shadow quality to Ultra with it: on the lower ones you may see little or no change. Very high can look jagged.",
+        "page": "untested",
+        "target": "SunShadowSharpness",
+        "at_launch": false,
+        "upscaler_scale": false,
+        "choices": [
+          {
+            "text": "100",
+            "value": 1.0
+          },
+          {
+            "text": "150",
+            "value": 1.5
+          },
+          {
+            "text": "200",
+            "value": 2.0
+          },
+          {
+            "text": "300",
+            "value": 3.0
+          },
+          {
+            "text": "400",
+            "value": 4.0
+          },
+          {
+            "text": "500",
+            "value": 5.0
+          },
+          {
+            "text": "700",
+            "value": 7.0
+          },
+          {
+            "text": "1000",
+            "value": 10.0
+          },
+          {
+            "text": "2000",
+            "value": 20.0
+          }
+        ],
+        "when": "Now",
+        "env": "LARP_SUN_SHADOW_SHARPNESS"
+      },
+      {
         "key": "global_illumination_quality",
         "label": "Global illumination quality",
         "about": "Quality of the global illumination.",
@@ -20737,7 +20782,9 @@
             "value": 3.0
           }
         ],
-        "when": "Now",
+        "when": {
+          "Start": "the title makes its queues, pools and pipelines for this once, at start"
+        },
         "env": null
       },
       {
@@ -20766,7 +20813,9 @@
             "value": 3.0
           }
         ],
-        "when": "Now",
+        "when": {
+          "Start": "the title makes its queues, pools and pipelines for this once, at start"
+        },
         "env": null
       },
       {
@@ -20845,7 +20894,9 @@
             "value": 1.0
           }
         ],
-        "when": "Now",
+        "when": {
+          "Start": "the title makes its queues, pools and pipelines for this once, at start"
+        },
         "env": null
       },
       {
@@ -20879,7 +20930,7 @@
       },
       {
         "key": "bvh_quality",
-        "label": "Ray-tracing structure quality",
+        "label": "RT BVH Quality",
         "about": "Quality of the ray-tracing structures (ultra+ uses full-detail BVH geometry).",
         "page": "untested",
         "target": "Field",
@@ -20907,7 +20958,7 @@
             "value": 4.0
           }
         ],
-        "when": "Now",
+        "when": "Reset",
         "env": null
       },
       {
@@ -21143,7 +21194,9 @@
             "value": 3.0
           }
         ],
-        "when": "Now",
+        "when": {
+          "Start": "the title makes its queues, pools and pipelines for this once, at start"
+        },
         "env": null
       },
       {
@@ -22023,7 +22076,9 @@
             "value": 3.0
           }
         ],
-        "when": "Now",
+        "when": {
+          "Start": "the title makes its queues, pools and pipelines for this once, at start"
+        },
         "env": null
       },
       {
@@ -22052,7 +22107,9 @@
             "value": 3.0
           }
         ],
-        "when": "Now",
+        "when": {
+          "Start": "the title makes its queues, pools and pipelines for this once, at start"
+        },
         "env": null
       },
       {
@@ -22073,7 +22130,9 @@
             "value": 1.0
           }
         ],
-        "when": "Now",
+        "when": {
+          "Start": "the title makes its queues, pools and pipelines for this once, at start"
+        },
         "env": null
       },
       {
@@ -22094,7 +22153,9 @@
             "value": 1.0
           }
         ],
-        "when": "Now",
+        "when": {
+          "Start": "the title makes its queues, pools and pipelines for this once, at start"
+        },
         "env": null
       },
       {
@@ -22339,7 +22400,9 @@
             "value": 1.0
           }
         ],
-        "when": "Now",
+        "when": {
+          "Start": "the title makes its queues, pools and pipelines for this once, at start"
+        },
         "env": null
       },
       {
@@ -22797,7 +22860,9 @@
             "value": 3.0
           }
         ],
-        "when": "Now",
+        "when": {
+          "Start": "the title makes its queues, pools and pipelines for this once, at start"
+        },
         "env": null
       },
       {
@@ -22876,7 +22941,9 @@
             "value": 1.0
           }
         ],
-        "when": "Now",
+        "when": {
+          "Start": "the title makes its queues, pools and pipelines for this once, at start"
+        },
         "env": null
       },
       {
@@ -22897,7 +22964,9 @@
             "value": 1.0
           }
         ],
-        "when": "Now",
+        "when": {
+          "Start": "the title makes its queues, pools and pipelines for this once, at start"
+        },
         "env": null
       },
       {
@@ -22932,9 +23001,9 @@
       {
         "key": "manual_mip_bias",
         "label": "Texture level bias",
-        "about": "Texture level bias added by hand (below 0 sharper, above 0 blurrier).",
+        "about": "Adds to the native upscaler sampler bias. Negative values sharpen, positive values soften.",
         "page": "untested",
-        "target": "Field",
+        "target": "ManualMipBias",
         "at_launch": false,
         "upscaler_scale": false,
         "choices": [
