@@ -1,7 +1,7 @@
 {
   "version": 1,
   "layer": "larpmorebetter",
-  "generated_at": "2027-01-01T23:08:31Z",
+  "generated_at": "2027-01-02T04:27:55Z",
   "source": {
     "repo": "larp-more-better/larp-more-better",
     "path": "crates/larp-game/src/settings.rs",
